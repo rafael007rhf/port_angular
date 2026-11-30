@@ -49,7 +49,7 @@ O Angular abre em **http://localhost:4200**. Projetos, Catálogo e Contato são 
 
 ### No Codespaces
 
-Encaminhe a porta **3000 como Public** e substitua a origem em `port_angular/src/app/api.config.ts` pela URL HTTPS encaminhada, mantendo `/api` no final. Encaminhe também 4200 para o Angular ou 5173 para o React. Os arquivos PHP ficam como histórico das aulas anteriores; não é necessário iniciar o servidor PHP para a versão atual.
+Encaminhe a porta **3000 como Public** e substitua a origem em `port_angular/src/app/api.config.ts` pela URL HTTPS encaminhada, mantendo `/api` no final. Encaminhe também 4200 para o Angular ou 5173 para o React. Para o React, configure `VITE_API_URL` conforme a Aula 29. Os arquivos PHP ficam como histórico das aulas anteriores; não é necessário iniciar o servidor PHP para a versão atual.
 
 ## Aula 21 — O servidor como programa
 
@@ -449,7 +449,7 @@ Os cards passaram a ser montados com `map` e usam o id como `key`. Em `Contato.j
 
 Projetos e tecnologias são buscados com `fetch` em `useEffect`. Cada seção avisa enquanto carrega, confere o status HTTP e mostra um erro próprio se o pedido falhar.
 
-Para ver os dados, inicie o MariaDB e a API conforme **Como rodar do zero**. No Codespaces, deixe a porta 3000 pública e aponte `src/api.js` para a origem HTTPS encaminhada, sem o sufixo `/api`.
+Para ver os dados, inicie o MariaDB e a API conforme **Como rodar do zero**. No Codespaces, deixe a porta 3000 pública e configure a origem HTTPS encaminhada conforme a Aula 29, sem o sufixo `/api`.
 
 ## Aula 28 — Rotas e gestão
 
@@ -461,7 +461,7 @@ npm ci
 npm run dev
 ```
 
-Abra http://localhost:5173. No Codespaces, abra o endereço encaminhado da porta 5173. A porta 3000 deve estar pública para o navegador acessar a API pela URL HTTPS configurada no front.
+Abra http://localhost:5173. No Codespaces, abra o endereço encaminhado da porta 5173. A porta 3000 deve estar pública para o navegador acessar a API pela URL HTTPS configurada em `VITE_API_URL`.
 
 | Tela | Pedido à API | Precisa de token? |
 | --- | --- | --- |
@@ -478,6 +478,30 @@ Abra http://localhost:5173. No Codespaces, abra o endereço encaminhado da porta
 - O catálogo é só para consulta. A Gestão trabalha com os projetos.
 
 Esconder a Gestão só controla a tela. A API confere o token nas rotas protegidas, inclusive quando o pedido é feito fora do site. Se a API recusa um token com 401, o front remove a sessão salva e pede novo login.
+
+## Aula 29 — Publicação no GitHub Pages
+
+Endereço da publicação: <https://rafael007rhf.github.io/port_angular/>.
+
+O código do front fica em `portfolio-react/`. O Pages serve o build em `docs/`; a API Express roda em `api-node/` na porta 3000 e o MariaDB fica com os dados no ambiente da API.
+
+Para publicar de novo:
+
+1. Em `portfolio-react/`, rode `npm ci`.
+2. Se quiser usar a API no site público, copie `.env.example` para `.env` e troque o valor de `VITE_API_URL` pela URL HTTPS pública da API, sem `/api` no final. Sem essa URL, o build público abre com as cópias de reserva.
+3. Rode `npm run publicar`. O script cria `docs/` com a base `/port_angular/` e copia o HTML para `404.html`, que permite abrir a Gestão direto pelo endereço.
+4. Volte à raiz, inclua `docs` no commit e envie para a `main`. A fonte no GitHub Pages é `main` → `/docs`.
+
+Antes de apresentar, ligue o banco e a API, deixe a porta 3000 pública no Codespaces e confira a URL no build. Teste o Início e abra `/port_angular/gestao` direto pela barra do navegador.
+
+### Com a API e sem a API
+
+| Tela | Com a API disponível | Sem a API |
+| --- | --- | --- |
+| Início | Projetos publicados e catálogo atual do banco | Mostra as duas cópias de reserva e avisa que são cópias |
+| Gestão | Login, listagem, cadastro, edição e exclusão | Abre a tela e informa que a API precisa estar ligada para usar a gestão |
+
+Projetos novos entram no banco e aparecem na próxima consulta à API. CSS e outros arquivos do front fazem parte do build estático, então entram no site após gerar `docs/` e publicar de novo. As cópias de reserva também só mudam com uma nova publicação.
 
 ## Registro histórico — Aulas 16 a 19
 
@@ -627,4 +651,4 @@ O único polimento pesquisado foi o estado próprio de lista vazia: “Você ain
 
 Rafael Henrique Freire — Técnico em Informática, IFPR CRPG.
 
-Uso de IA: ChatGPT auxiliou na implementação, documentação e testes das Aulas 21 a 25 a partir dos enunciados fornecidos.
+Uso de IA: ChatGPT auxiliou na implementação, documentação e testes das Aulas 21 a 29 a partir dos enunciados fornecidos.

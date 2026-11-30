@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nome": "Portfólio Angular",
+    "descricao": "Portfólio com navegação, catálogo, contato e área de gestão.",
+    "tecnologias": "Angular · TypeScript · Angular Material",
+    "ano": 2026,
+    "link_github": "https://github.com/rafael007rhf/port_angular/tree/main/port_angular"
+  },
+  {
+    "id": 2,
+    "nome": "API do Portfólio",
+    "descricao": "API com projetos e tecnologias no MariaDB e login para gerenciar os dados.",
+    "tecnologias": "Node.js · Express · MariaDB · JWT",
+    "ano": 2026,
+    "link_github": "https://github.com/rafael007rhf/port_angular/tree/main/api-node"
+  },
+  {
+    "id": 3,
+    "nome": "Portfólio React",
+    "descricao": "Versão React deste portfólio, com rotas, catálogo e área de gestão.",
+    "tecnologias": "React · Vite · CSS",
+    "ano": 2026,
+    "link_github": "https://github.com/rafael007rhf/port_angular/tree/main/portfolio-react"
+  }
+]
