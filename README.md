@@ -445,6 +445,12 @@ No JSX, `className` representa a classe CSS do elemento porque a propriedade Jav
 
 Os cards passaram a ser montados com `map` e usam o id como `key`. Em `Contato.jsx`, nome, e-mail e mensagem ficam em estados próprios. O formulário mostra a confirmação e limpa os três campos sem recarregar a página. O envio é simulado no navegador.
 
+## Aula 27 — Projetos e catálogo pela API
+
+Projetos e tecnologias são buscados com `fetch` em `useEffect`. Cada seção avisa enquanto carrega, confere o status HTTP e mostra um erro próprio se o pedido falhar.
+
+Para ver os dados, inicie o MariaDB e a API conforme **Como rodar do zero**. No Codespaces, deixe a porta 3000 pública e aponte `src/api.js` para a origem HTTPS encaminhada, sem o sufixo `/api`.
+
 ## Registro histórico — Aulas 16 a 19
 
 As seções abaixo registram a implementação PHP anterior. Seus comandos e referências descrevem aquele estágio; para executar o projeto atual, use as instruções Node no início deste README.
