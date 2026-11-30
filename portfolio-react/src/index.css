@@ -39,3 +39,16 @@ footer strong { color: #17243c; font-size: 22px; }
   .apresentacao { padding-top: 40px; }
   footer { margin: 0 24px; flex-direction: column; align-items: start; }
 }
+
+.formulario { display: grid; gap: 14px; max-width: 500px; }
+.formulario label { display: grid; gap: 4px; }
+.formulario input, .formulario textarea {
+  padding: 10px;
+  border: 1px solid #8a98af;
+  border-radius: 6px;
+  font: inherit;
+  color: inherit;
+}
+.formulario textarea { min-height: 100px; resize: vertical; }
+button.botao { border: 0; justify-self: start; cursor: pointer; font-size: 1rem; }
+button:disabled { opacity: .65; cursor: wait; }

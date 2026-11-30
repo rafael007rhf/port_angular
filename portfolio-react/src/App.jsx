@@ -2,26 +2,8 @@ import Cabecalho from './Cabecalho.jsx';
 import CardProjeto from './CardProjeto.jsx';
 import Rodape from './Rodape.jsx';
 import Secao from './Secao.jsx';
-
-// Aula 25: três partes reais deste repositório. A API entra no front na Aula 27.
-const projetoAngular = {
-  id: 1, nome: 'Portfólio Angular', ano: 2026,
-  descricao: 'Portfólio com navegação, catálogo, formulário de contato e área de gestão de projetos.',
-  tecnologias: 'Angular · TypeScript · Angular Material',
-  link_github: 'https://github.com/rafael007rhf/port_angular',
-};
-const projetoApi = {
-  id: 2, nome: 'API do Portfólio', ano: 2026,
-  descricao: 'API com consultas ao banco, CRUD de projetos e tecnologias e autenticação por token.',
-  tecnologias: 'Node.js · Express · MariaDB · JWT',
-  link_github: 'https://github.com/rafael007rhf/port_angular',
-};
-const projetoReact = {
-  id: 3, nome: 'Portfólio React', ano: 2026,
-  descricao: 'Uma nova interface construída com componentes reutilizáveis, props e JSX. Esta é a primeira etapa.',
-  tecnologias: 'React · Vite · CSS',
-  link_github: 'https://github.com/rafael007rhf/port_angular',
-};
+import Contato from './Contato.jsx';
+import projetos from './projetos.js';
 
 export default function App() {
   return (
@@ -41,11 +23,10 @@ export default function App() {
         <Secao id="projetos" titulo="Projetos">
           <p>Três partes do mesmo percurso: interface, dados e novas ferramentas.</p>
           <div className="cards">
-            <CardProjeto projeto={projetoAngular} />
-            <CardProjeto projeto={projetoApi} />
-            <CardProjeto projeto={projetoReact} />
+            {projetos.map((projeto) => <CardProjeto key={projeto.id} projeto={projeto} />)}
           </div>
         </Secao>
+        <Contato />
       </main>
       <Rodape />
     </>

@@ -441,6 +441,10 @@ No JSX, `className` representa a classe CSS do elemento porque a propriedade Jav
 - A verificação visual e o fluxo completo pelo navegador não foram concluídos: o Chromium deste ambiente apresentou falhas de execução. Os resultados acima se referem aos testes de integração HTTP/MariaDB, aos testes de componentes e aos builds.
 
 
+## Aula 26 — Lista e formulário controlado
+
+Os cards passaram a ser montados com `map` e usam o id como `key`. Em `Contato.jsx`, nome, e-mail e mensagem ficam em estados próprios. O formulário mostra a confirmação e limpa os três campos sem recarregar a página. O envio é simulado no navegador.
+
 ## Registro histórico — Aulas 16 a 19
 
 As seções abaixo registram a implementação PHP anterior. Seus comandos e referências descrevem aquele estágio; para executar o projeto atual, use as instruções Node no início deste README.
