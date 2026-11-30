@@ -1,6 +1,6 @@
 # Portfólio de Rafael Freire
 
-Projeto de Desenvolvimento Web II — IFPR CRPG. A API atual usa Node.js, Express e MariaDB; o Angular consome essa API e permite fazer login para gerenciar projetos. A pasta `portfolio-react/` inicia a nova interface da Aula 25, com dados locais e componentes reutilizáveis.
+Projeto de Desenvolvimento Web II — IFPR CRPG. A API atual usa Node.js, Express e MariaDB; o Angular consome essa API e permite fazer login para gerenciar projetos. A pasta `portfolio-react/` tem a versão em React do portfólio, com catálogo e gestão pela mesma API.
 
 ## Como rodar do zero — Aulas 21 a 24
 
@@ -450,6 +450,34 @@ Os cards passaram a ser montados com `map` e usam o id como `key`. Em `Contato.j
 Projetos e tecnologias são buscados com `fetch` em `useEffect`. Cada seção avisa enquanto carrega, confere o status HTTP e mostra um erro próprio se o pedido falhar.
 
 Para ver os dados, inicie o MariaDB e a API conforme **Como rodar do zero**. No Codespaces, deixe a porta 3000 pública e aponte `src/api.js` para a origem HTTPS encaminhada, sem o sufixo `/api`.
+
+## Aula 28 — Rotas e gestão
+
+Depois de iniciar o banco, criar o usuário do dono e subir a API conforme **Como rodar do zero**, abra outro terminal na raiz:
+
+```bash
+cd portfolio-react
+npm ci
+npm run dev
+```
+
+Abra http://localhost:5173. No Codespaces, abra o endereço encaminhado da porta 5173. A porta 3000 deve estar pública para o navegador acessar a API pela URL HTTPS configurada no front.
+
+| Tela | Pedido à API | Precisa de token? |
+| --- | --- | --- |
+| Início (`/`) | GET `/api/projetos` e `/api/tecnologias` | Não |
+| Gestão (`/gestao`), login | POST `/api/login` | Não |
+| Gestão, lista | GET `/api/projetos/todos` | Sim |
+| Gestão, cadastro | POST `/api/projetos` | Sim |
+| Gestão, edição e exclusão | PUT ou DELETE `/api/projetos/:id` | Sim |
+| Endereço desconhecido | Nenhum | Não |
+
+### O que este front ainda não faz
+
+- O contato limpa os campos e confirma a simulação. A mensagem não chega ao dono.
+- O catálogo é só para consulta. A Gestão trabalha com os projetos.
+
+Esconder a Gestão só controla a tela. A API confere o token nas rotas protegidas, inclusive quando o pedido é feito fora do site. Se a API recusa um token com 401, o front remove a sessão salva e pede novo login.
 
 ## Registro histórico — Aulas 16 a 19
 

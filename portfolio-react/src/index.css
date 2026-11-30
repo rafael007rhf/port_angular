@@ -55,3 +55,10 @@ button:disabled { opacity: .65; cursor: wait; }
 .erro { color: #a1262c; }
 .tecnologias { display: grid; gap: 12px; padding-left: 22px; }
 .tecnologias p { margin: 0; color: #536079; }
+
+.pagina { padding-top: 26px; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.acoes .botao { margin-top: 0; }
+.lista-gestao { padding-left: 0; list-style: none; }
+.lista-gestao li { padding: 12px 0; border-bottom: 1px solid #ced7e5; }
+.lista-gestao .acoes { margin-top: 6px; }
